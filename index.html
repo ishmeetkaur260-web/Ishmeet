@@ -41,7 +41,7 @@
     .hero-proof strong { color:var(--blue); font:700 clamp(18px,2vw,24px)/1 var(--font-body); font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
     .scroll-cue { position:absolute; left:50%; bottom:8px; display:flex; align-items:center; justify-content:center; gap:8px; margin:0; color:var(--blue); font:500 9px var(--font-meta); letter-spacing:.08em; text-decoration:none; text-transform:uppercase; white-space:nowrap; transform:translateX(-50%); }
     .scroll-cue span { display:inline-block; color:var(--ink); font-size:15px; animation:cueNudge 1.4s ease-in-out infinite; }
-    @media (hover:hover) and (pointer:fine) { .button:hover { background:var(--blue); color:white; transform:translateY(-4px) rotate(-1deg); box-shadow:5px 6px 0 var(--ink); } }
+    @media (hover:hover) and (pointer:fine) { .button:hover { background:var(--blue); color:white; transform:translateX(-50%) translateY(-4px) rotate(-1deg); box-shadow:5px 6px 0 var(--ink); } }
     .photo-space { width:min(100%,460px); justify-self:center; align-self:start; margin-top:24px; min-height:0; aspect-ratio:1/1; position:relative; overflow:visible; transform:none; isolation:isolate; animation:heroArrive .85s cubic-bezier(.2,.75,.25,1) both; animation-delay:100ms; }
     .photo-space:before { content:"✳"; position:absolute; top:8%; left:2%; color:var(--lime); font:500 38px/1 var(--font-body); z-index:2; animation:doodleDrift 5s ease-in-out infinite; }
     .photo-space:after { content:"〰"; position:absolute; right:-2%; top:42%; color:var(--blue); font:500 58px/1 var(--font-body); transform:rotate(-24deg); z-index:2; animation:doodleDrift 6s ease-in-out infinite reverse; }
@@ -277,6 +277,7 @@
     .work-thumb.is-fallback:before { content:"✳"; position:absolute; left:50%; top:50%; color:rgba(255,255,255,.8); font:36px var(--font-body); transform:translate(-50%,-50%) rotate(-12deg); }
     .work-card.is-reel .work-thumb { aspect-ratio:9/16; }
     .work-card.is-carousel .work-thumb { aspect-ratio:4/5; }
+    .work-card.is-static .work-thumb { aspect-ratio:4/5; }
     .work-card.is-campaign .work-thumb { aspect-ratio:9/16; }
     .work-card.is-campaign-collection .work-thumb { aspect-ratio:1/1; padding:9px; border:2px solid var(--blue); background:var(--paper); box-shadow:5px 6px 0 rgba(122,49,92,.18); }
     .work-card.is-campaign-collection .work-thumb img { inset:9px; width:calc(100% - 18px); height:calc(100% - 18px); object-fit:contain; border:1px solid var(--line); background:#f7e8ee; }
@@ -435,7 +436,7 @@
       .hero-proof span { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
       .hero-proof strong { font-size:clamp(18px,5vw,23px); }
       .hero-proof span + span:before { display:none; }
-      .photo-note { width:min(160px,calc(100vw - 36px)); font-size:13px; left:50%; bottom:0; max-width:none; padding:7px 14px 7px 9px; }
+      .photo-note { width:min(160px,calc(100vw - 36px)); font-size:13px; right:0; left:auto; bottom:-21%; max-width:none; transform:none; padding:7px 14px 7px 9px; }
       .photo-note em { font-size:17px; }
       .photo-space:before { top:8%; left:2%; font-size:28px; }
       .hero-actions { width:calc(100vw - 36px); flex-wrap:nowrap; gap:8px; }
@@ -500,7 +501,7 @@
       .hero-actions { width:calc(100vw - 32px); gap:7px; margin-top:20px; flex-wrap:nowrap; }
       .button { padding:9px 10px; font-size:9px; gap:5px; }
       .photo-space { max-width:none; aspect-ratio:1/1; align-self:start; margin-top:14px; }
-      .photo-note { width:min(160px,calc(100vw - 32px)); font-size:12px; left:50%; bottom:0; max-width:none; padding:6px 13px 6px 8px; }
+      .photo-note { width:min(160px,calc(100vw - 32px)); font-size:12px; right:0; left:auto; bottom:-21%; max-width:none; transform:none; padding:6px 13px 6px 8px; }
       .photo-note em { font-size:16px; }
       .photo-space:after { right:-2%; top:42%; bottom:auto; font-size:42px; }
       .orbit { display:grid; left:auto; right:18px; bottom:76px; width:68px; height:68px; background:var(--pink); color:var(--ink); font-size:9px; animation-duration:6s; }
@@ -599,7 +600,7 @@
         <div class="hero-actions"><a class="button button-primary" href="#work">See Selected Work ↓</a><a class="button" href="#contact">Contact Me</a></div>
         <div class="hero-proof" aria-label="Selected results"><span><strong data-count="400" data-suffix="+">400+</strong> creators</span><span><strong data-count="20" data-suffix="+">20+</strong> campaigns</span><span><strong>7.9M</strong> views</span></div>
       </div>
-      <div class="photo-space" aria-label="Portrait of Ishmeet Kaur"><img src="./ishmeet-hero-cutout.webp" alt="Ishmeet Kaur holding a microphone" fetchpriority="high"><span class="hero-doodle hero-doodle--spark" aria-hidden="true">✦</span><span class="hero-doodle hero-doodle--dot" aria-hidden="true">•</span><div class="photo-note">Stories on screen<em>and strategy behind them.</em></div></div>
+      <div class="photo-space" aria-label="Portrait of Ishmeet Kaur"><img src="./ishmeet-portrait.webp" alt="Portrait of Ishmeet Kaur wearing a black embroidered outfit" fetchpriority="high"><span class="hero-doodle hero-doodle--spark" aria-hidden="true">✦</span><span class="hero-doodle hero-doodle--dot" aria-hidden="true">•</span><div class="photo-note">Stories on screen<em>and strategy behind them.</em></div></div>
       <a class="scroll-cue" href="#about">Scroll to explore <span aria-hidden="true">↓</span></a>
     </section>
 
@@ -696,8 +697,8 @@
         <div class="brand-work-group"><h4 class="brand-work-heading"><span>Instagram</span> High-Performing Carousels &amp; Static Posts</h4><div class="reel-carousel" data-reel-gallery><div class="reel-carousel-viewport"><div class="reel-carousel-controls"><button type="button" data-reel-prev aria-label="Show previous Girlyveda carousel">‹</button><button type="button" data-reel-next aria-label="Show next Girlyveda carousel">›</button></div><div class="work-grid reels-grid reel-track">
           <div class="carousel-stat-flip-card" data-carousel-stats>
   <div class="carousel-stat-flip-inner">
-    <div class="carousel-stat-flip-face carousel-stat-flip-front" aria-hidden="false"><button class="work-card" type="button" data-kind="instagram" data-content-type="carousel" data-thumb="./assets/work/girlyveda-carousel-02-hormones.webp" data-path="p" data-id="Ddbahr9ymc_" data-url="https://www.instagram.com/p/Ddbahr9ymc_/?knvt=bmZseGdueG9zaWhl" data-label="Girlyveda carousel explaining estrogen and testosterone changes across life stages"><span class="work-thumb"></span><span class="work-meta"><span>Static</span><span>01</span></span><span class="work-label">Estrogen &amp; testosterone across life stages</span></button><button class="carousel-stat-trigger" type="button" data-carousel-flip aria-pressed="false" aria-label="Flip to see this carousel’s Instagram stats"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>See stats</span></button></div>
-    <div class="carousel-stat-flip-face carousel-stat-flip-back" aria-label="Carousel insights" aria-hidden="true" inert><button class="carousel-stat-image-trigger" type="button" data-carousel-view-stats aria-label="Open these carousel stats larger"><img src="./assets/work/girlyveda-carousel-02-insights.webp" alt="Girlyveda second carousel insights: 5,401,602 views, 4,188,912 viewers, 4,748 profile visits and 4,140 follows; Feed 99.2 percent, Stories 0.4 percent and Profile 0.2 percent" loading="lazy"></button><div class="carousel-stat-back-actions"><button class="carousel-stat-trigger carousel-stat-flip-back-button" type="button" data-carousel-flip-back aria-label="Flip back to the carousel post"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>Back to post</span></button></div></div>
+    <div class="carousel-stat-flip-face carousel-stat-flip-front" aria-hidden="false"><button class="work-card" type="button" data-kind="instagram" data-content-type="static" data-thumb="./assets/work/girlyveda-carousel-02-hormones.webp" data-path="p" data-id="Ddbahr9ymc_" data-url="https://www.instagram.com/p/Ddbahr9ymc_/?knvt=bmZseGdueG9zaWhl" data-label="Girlyveda static post explaining estrogen and testosterone changes across life stages"><span class="work-thumb"></span><span class="work-meta"><span>Static</span><span>01</span></span><span class="work-label">Estrogen &amp; testosterone across life stages</span></button><button class="carousel-stat-trigger" type="button" data-carousel-flip aria-pressed="false" aria-label="Flip to view Instagram post stats"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>See stats</span></button></div>
+    <div class="carousel-stat-flip-face carousel-stat-flip-back" aria-label="Static post insights" aria-hidden="true" inert><button class="carousel-stat-image-trigger" type="button" data-carousel-view-stats aria-label="Open these Instagram post stats larger"><img src="./assets/work/girlyveda-carousel-02-insights.webp" alt="Girlyveda second static post insights: 5,401,602 views, 4,188,912 viewers, 4,748 profile visits and 4,140 follows; Feed 99.2 percent, Stories 0.4 percent and Profile 0.2 percent" loading="lazy"></button><div class="carousel-stat-back-actions"><button class="carousel-stat-trigger carousel-stat-flip-back-button" type="button" data-carousel-flip-back aria-label="Flip back to the Instagram post"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>Back to post</span></button></div></div>
   </div>
 </div>
           <div class="carousel-stat-flip-card" data-carousel-stats>
@@ -720,8 +721,8 @@
 </div>
           <div class="carousel-stat-flip-card" data-carousel-stats>
   <div class="carousel-stat-flip-inner">
-    <div class="carousel-stat-flip-face carousel-stat-flip-front" aria-hidden="false"><button class="work-card" type="button" data-kind="instagram" data-content-type="carousel" data-thumb="./assets/work/girlyveda-carousel-04-hormone-cycle.webp" data-path="p" data-id="Da5W1faSJRw" data-url="https://www.instagram.com/p/Da5W1faSJRw/?hl=en" data-label="Girlyveda carousel explaining hormone cycles"><span class="work-thumb"></span><span class="work-meta"><span>Static</span><span>04</span></span><span class="work-label">Hormone cycle explainer</span></button><button class="carousel-stat-trigger" type="button" data-carousel-flip aria-pressed="false" aria-label="Flip to see this carousel’s Instagram stats"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>See stats</span></button></div>
-    <div class="carousel-stat-flip-face carousel-stat-flip-back" aria-label="Carousel insights" aria-hidden="true" inert><button class="carousel-stat-image-trigger" type="button" data-carousel-view-stats aria-label="Open these carousel stats larger"><img src="./assets/work/girlyveda-carousel-04-insights.webp" alt="Girlyveda fourth carousel insights: 571,428 views, 344,450 viewers, 5,044 profile visits, 3,845 follows; Feed 85.8 percent, Stories 8.5 percent, Profile 3.6 percent, Reels tab 0.8 percent, Explore 0.3 percent" loading="lazy"></button><div class="carousel-stat-back-actions"><button class="carousel-stat-trigger carousel-stat-flip-back-button" type="button" data-carousel-flip-back aria-label="Flip back to the carousel post"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>Back to post</span></button></div></div>
+    <div class="carousel-stat-flip-face carousel-stat-flip-front" aria-hidden="false"><button class="work-card" type="button" data-kind="instagram" data-content-type="static" data-thumb="./assets/work/girlyveda-carousel-04-hormone-cycle.webp" data-path="p" data-id="Da5W1faSJRw" data-url="https://www.instagram.com/p/Da5W1faSJRw/?hl=en" data-label="Girlyveda static post explaining hormone cycles"><span class="work-thumb"></span><span class="work-meta"><span>Static</span><span>04</span></span><span class="work-label">Hormone cycle explainer</span></button><button class="carousel-stat-trigger" type="button" data-carousel-flip aria-pressed="false" aria-label="Flip to view Instagram post stats"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>See stats</span></button></div>
+    <div class="carousel-stat-flip-face carousel-stat-flip-back" aria-label="Static post insights" aria-hidden="true" inert><button class="carousel-stat-image-trigger" type="button" data-carousel-view-stats aria-label="Open these Instagram post stats larger"><img src="./assets/work/girlyveda-carousel-04-insights.webp" alt="Girlyveda fourth static post insights: 571,428 views, 344,450 viewers, 5,044 profile visits, 3,845 follows; Feed 85.8 percent, Stories 8.5 percent, Profile 3.6 percent, Reels tab 0.8 percent, Explore 0.3 percent" loading="lazy"></button><div class="carousel-stat-back-actions"><button class="carousel-stat-trigger carousel-stat-flip-back-button" type="button" data-carousel-flip-back aria-label="Flip back to the Instagram post"><span class="carousel-stat-uno" aria-hidden="true"><svg viewBox="0 0 18 18" focusable="false"><path d="M4 7.5A5 5 0 0 1 12.5 4L14 5.5M14 5.5V2.8M14 5.5h-2.7M14 10.5A5 5 0 0 1 5.5 14L4 12.5M4 12.5v2.7m0-2.7h2.7"/></svg></span><span>Back to post</span></button></div></div>
   </div>
 </div>
           <div class="carousel-stat-flip-card" data-carousel-stats>
@@ -795,7 +796,7 @@
 
 
   </main>
-  <section class="contact" id="contact"><div class="wrap"><div class="kicker">05 / Get in touch</div><h2>Have a good<br>brief?</h2><a href="mailto:ishmeetkaur260@gmail.com">ishmeetkaur260@gmail.com ↗</a><br><button class="copy-email" id="copy-email" type="button" aria-live="polite">Copy email</button><br><a class="phone-link" href="tel:+918076208720">+91 80762 08720</a><br><a class="linkedin-link" href="https://linkedin.com/in/ishmeetkaur260" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><footer>© Ishmeet Kaur · </footer></div></section>
+  <section class="contact" id="contact"><div class="wrap"><div class="kicker">05 / Get in touch</div><h2>Have a good<br>brief?</h2><a href="mailto:ishmeetkaur260@gmail.com">ishmeetkaur260@gmail.com ↗</a><br><button class="copy-email" id="copy-email" type="button" aria-live="polite">Copy email</button><br><a class="phone-link" href="tel:+918076208720">+91 80762 08720</a><br><a class="linkedin-link" href="https://linkedin.com/in/ishmeetkaur260" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><footer>© Ishmeet Kaur</footer></div></section>
   <dialog class="video-modal" id="video-modal" aria-label="Selected work video">
     <div class="modal-top"><span id="modal-title">Selected work</span><button class="modal-close" type="button" aria-label="Close video">×</button></div>
     <iframe class="modal-frame" id="modal-frame" title="Selected work video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -942,6 +943,7 @@
       const holder = card.querySelector('.work-thumb');
       card.classList.toggle('is-reel', card.dataset.kind === 'instagram');
       card.classList.toggle('is-carousel', card.dataset.contentType === 'carousel');
+      card.classList.toggle('is-static', card.dataset.contentType === 'static');
       card.classList.toggle('is-campaign', card.dataset.contentType === 'campaign');
       card.classList.toggle('is-campaign-collection', card.dataset.campaignCollection === 'true');
       card.classList.toggle('is-campaign-podcast', card.dataset.campaignPodcast === 'true');
@@ -949,7 +951,7 @@
       if (card.dataset.kind === 'instagram') {
         const stamp = document.createElement('span');
         stamp.className = 'reel-stamp';
-        stamp.textContent = card.dataset.campaignCollection === 'true' ? 'GIRLYVEDA / SCHOOL STORY' : card.dataset.contentType === 'campaign' ? 'GIRLYVEDA / CAMPAIGN' : card.dataset.contentType === 'carousel' ? 'GIRLYVEDA / CAROUSEL' : card.dataset.reelCategory === 'brand' ? 'BRAND / PROMO' : card.dataset.reelCategory === 'influencer' ? 'INFLUENCER / COLLAB' : card.dataset.reelCategory === 'concept' ? 'CONCEPT / AD' : 'LIFE / ON CAMERA';
+        stamp.textContent = card.dataset.campaignCollection === 'true' ? 'GIRLYVEDA / SCHOOL STORY' : card.dataset.contentType === 'campaign' ? 'GIRLYVEDA / CAMPAIGN' : card.dataset.contentType === 'static' ? 'GIRLYVEDA / STATIC' : card.dataset.contentType === 'carousel' ? 'GIRLYVEDA / CAROUSEL' : card.dataset.reelCategory === 'brand' ? 'BRAND / PROMO' : card.dataset.reelCategory === 'influencer' ? 'INFLUENCER / COLLAB' : card.dataset.reelCategory === 'concept' ? 'CONCEPT / AD' : 'LIFE / ON CAMERA';
         holder.append(stamp);
       }
       if (card.dataset.views) {
