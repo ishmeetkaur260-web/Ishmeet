@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TD74L7NZ');
+  </script>
+  <!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ishmeet Kaur is a social media and creator marketing professional focused on on-camera storytelling.">
   <title>Ishmeet Kaur | Social Media &amp; Creator Marketing Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -589,6 +598,9 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TD74L7NZ" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <header class="site-header"><nav class="nav wrap" aria-label="Main navigation"><span>Social Media · Creator Marketing</span><div class="nav-links"><a href="https://linkedin.com/in/ishmeetkaur260" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="#contact">Say Hello ↗</a></div></nav></header>
   <main class="wrap">
     <section class="hero" id="top">
@@ -803,6 +815,69 @@
     <div class="modal-footer"><span>Having trouble playing? Open the original video.</span><a id="modal-original" href="#" target="_blank" rel="noopener">Open original ↗</a></div>
   </dialog>
   <script>
+    // Portfolio events are queued for Google Tag Manager; configure matching Custom Event triggers in GTM.
+    window.dataLayer = window.dataLayer || [];
+    const trackPortfolioEvent = (event, parameters = {}) => {
+      window.dataLayer.push({ event, ...parameters });
+    };
+    document.addEventListener('click', (clickEvent) => {
+      const target = clickEvent.target instanceof Element ? clickEvent.target : null;
+      if (!target) return;
+      const heroLink = target.closest('.hero-actions a');
+      if (heroLink) trackPortfolioEvent('cta_click', { cta: heroLink.getAttribute('href') === '#work' ? 'selected_work' : 'contact' });
+      const brandTab = target.closest('.work-tabs [role="tab"]');
+      if (brandTab) trackPortfolioEvent('brand_tab_select', { brand: brandTab.dataset.brand });
+      const workCard = target.closest('.work-card');
+      if (workCard) {
+        const panel = workCard.closest('.work-brand-panel');
+        const title = workCard.querySelector('.work-label')?.textContent?.trim();
+        trackPortfolioEvent('work_item_open', {
+          brand: panel?.id === 'sheopals-work' ? 'sheopals' : panel?.id === 'girlyveda-work' ? 'girlyveda' : 'unknown',
+          platform: workCard.dataset.kind || 'unknown', content_type: workCard.dataset.contentType || 'unspecified',
+          item_id: workCard.dataset.id || 'unknown', item_title: title || 'untitled'
+        });
+      }
+      const statsCard = target.closest('[data-carousel-stats]');
+      if (statsCard && target.closest('[data-carousel-flip]')) trackPortfolioEvent('carousel_stats_open', { item_id: statsCard.querySelector('.work-card')?.dataset.id || 'unknown' });
+      if (statsCard && target.closest('[data-carousel-view-stats]')) trackPortfolioEvent('carousel_stats_image_open', { item_id: statsCard.querySelector('.work-card')?.dataset.id || 'unknown' });
+      const contactLink = target.closest('.contact a');
+      if (contactLink) {
+        const href = contactLink.getAttribute('href') || '';
+        trackPortfolioEvent('contact_click', { method: href.startsWith('mailto:') ? 'email' : href.startsWith('tel:') ? 'phone' : 'linkedin' });
+      }
+      if (target.closest('#copy-email')) trackPortfolioEvent('email_copy');
+    });
+
+    // Count a card as viewed only after at least half of it stays visible for one second.
+    const viewedWorkCards = new WeakSet();
+    const pendingWorkCardViews = new WeakMap();
+    const workCardViewObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const card = entry.target;
+        const pendingTimer = pendingWorkCardViews.get(card);
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          if (viewedWorkCards.has(card) || pendingTimer) return;
+          pendingWorkCardViews.set(card, window.setTimeout(() => {
+            pendingWorkCardViews.delete(card);
+            if (!card.isConnected || card.closest('.work-brand-panel[hidden]')) return;
+            const panel = card.closest('.work-brand-panel');
+            const title = card.querySelector('.work-label')?.textContent?.trim();
+            trackPortfolioEvent('work_card_view', {
+              brand: panel?.id === 'sheopals-work' ? 'sheopals' : panel?.id === 'girlyveda-work' ? 'girlyveda' : 'unknown',
+              platform: card.dataset.kind || 'unknown',
+              content_type: card.dataset.contentType || 'unspecified',
+              item_id: card.dataset.id || 'unknown',
+              item_title: title || 'untitled'
+            });
+            viewedWorkCards.add(card);
+          }, 1000));
+        } else if (pendingTimer) {
+          window.clearTimeout(pendingTimer);
+          pendingWorkCardViews.delete(card);
+        }
+      });
+    }, { threshold: [0, 0.5] });
+    document.querySelectorAll('.work-card').forEach((card) => workCardViewObserver.observe(card));
     const copyEmailButton = document.getElementById("copy-email");
     copyEmailButton?.addEventListener("click", async () => {
       try {
